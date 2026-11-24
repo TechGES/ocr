@@ -11,7 +11,7 @@ it('processes land-title deed fixtures with stable expected values', function (
     array $expectedParcels,
     array $expectedOwnerNames
 ) {
-    if (true) {
+    if (env('RUN_MANUAL_OCR_TESTS') !== '1') {
         $this->markTestSkipped('Manual OCR fixture test. Set RUN_MANUAL_OCR_TESTS=1 to run it.');
     }
 

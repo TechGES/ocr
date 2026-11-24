@@ -1,9 +1,9 @@
 <?php
 
 $files = [
-    'tests/Fixtures/documents/cin/cin_WE.pdf',
-    'tests/Fixtures/documents/cin/cin_Thierry Gaurenne.pdf',
-    'tests/Fixtures/documents/cin/cnie.jpg',
+    'tests/Fixtures/documents/cin/titre_sejour_synthetic.pdf',
+    'tests/Fixtures/documents/cin/cin_scan_synthetic.pdf',
+    'tests/Fixtures/documents/cin/cnie_synthetic.jpg',
 ];
 
 foreach ($files as $path) {

@@ -50,3 +50,11 @@ Manque : aucun test d'intégration déterministe de bout en bout (fichier MSA sy
 - Textes MSA compacts dans `MsaProblematicLotRegressionTest` et `MsaTextParserEdgeCasesTest` : synthétiques, utilisables en CI.
 - `tests/Fixtures/documents/*` : pièces binaires utilisées par `DocumentInputDetectorTest` (détection du type d'entrée, bloquant) et par les tests manuels. **Leur caractère synthétique/anonymisé n'est pas établi** : voir le rapport d'audit ID-3314. `tests/Fixtures/manifest.json` liste chaque pièce (SHA-256, statut `synthetic|anonymised|unverified`) ; `VersionedFixturesGuardTest` échoue si une pièce est ajoutée, retirée ou modifiée sans mise à jour du manifeste. Le garde-fou prouve la traçabilité, pas l'anonymisation.
 - Jamais de document de production réel dans Git ni dans la CI.
+
+## Fixtures synthétiques (ID-3314)
+
+- Toutes les pièces utilisées par les tests sont **synthétiques** : `tests/Fixtures/documents/*/*_synthetic*`, générées par `python3 tests/Support/generate_synthetic_fixtures.py` (pillow + reportlab ; sortie déterministe ; noms, numéros et adresses fictifs ; filigrane « SPÉCIMEN - DONNÉES FICTIVES »).
+- Après régénération ou ajout d'une pièce : `python3 tests/Support/update_fixtures_manifest.py`, puis relire le statut dans `tests/Fixtures/manifest.json`.
+- Les 9 pièces d'origine restent dans le dépôt, statut `unverified`, marquées `legacy` : **aucun test ne les référence** (garde-fou `VersionedFixturesGuardTest`). Leur suppression (`git rm`) et leur exposition publique relèvent d'un arbitrage séparé.
+- Les tests manuels (`RUN_MANUAL_OCR_TESTS=1`) attendent désormais les valeurs synthétiques ; elles n'ont pas été rejouées avec un vrai LLM (voir le rapport d'audit v3).
+- Reste hors périmètre : des données d'allure réelle subsistent dans des prompts de `src/` et des MRZ de `MrzProcessorTest` / `DocumentNormalizationServiceTest`.

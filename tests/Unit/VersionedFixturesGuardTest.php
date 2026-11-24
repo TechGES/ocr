@@ -62,3 +62,37 @@ it('does not version confidential local audit files', function (): void {
 
     expect(array_values($forbidden))->toBe([]);
 });
+
+it('only references synthetic or anonymised fixtures from the test suite', function (): void {
+    $manifest = fixturesManifest();
+    $testsRoot = dirname(__DIR__);
+    $referenced = [];
+
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($testsRoot, FilesystemIterator::SKIP_DOTS)) as $file) {
+        if (! $file->isFile() || ! str_ends_with($file->getFilename(), '.php')) {
+            continue;
+        }
+
+        preg_match_all('#Fixtures/(documents/[A-Za-z0-9_./-]+\.(?:pdf|jpe?g|png|webp))#', (string) file_get_contents($file->getPathname()), $matches);
+
+        foreach ($matches[1] as $relative) {
+            $referenced[$relative][] = $file->getFilename();
+        }
+    }
+
+    expect($referenced)->not->toBeEmpty();
+
+    foreach ($referenced as $relative => $users) {
+        expect($manifest)->toHaveKey($relative);
+        expect($manifest[$relative]['status'])->toBeIn(['synthetic', 'anonymised'], "Fixture {$relative} used by ".implode(', ', array_unique($users)).' is not established as synthetic/anonymised');
+    }
+});
+
+it('keeps legacy unverified fixtures out of every test', function (): void {
+    $legacyUsed = array_filter(
+        fixturesManifest(),
+        static fn (array $entry): bool => $entry['status'] === 'unverified' && ($entry['blocking_suite'] ?? false) === true
+    );
+
+    expect(array_keys($legacyUsed))->toBe([]);
+});

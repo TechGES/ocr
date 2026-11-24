@@ -13,6 +13,18 @@
 
 Prérequis : PHP 8.4+, Composer, `poppler-utils` (pdftotext).
 
+## Typologie unitaire / intégration (classement de l'audit)
+
+Le dépôt n'a qu'un dossier `tests/Unit` ; ce classement est conceptuel.
+
+| Catégorie | Définition | Fichiers |
+|---|---|---|
+| Unitaire pur | logique seule, collaborateurs mockés, aucun I/O | MrzProcessor, ProcessedDocumentResult, MsaProblematicLot, MsaTextParserEdgeCases, OpenAiDocumentAnalyzer, DocumentNormalization, DocumentExtractor (lecture d'un chemin de fixture pour le prompt) |
+| Intégration légère (bloquante) | conteneur Laravel (Testbench), `Http::fake`, binaire `pdftotext`, ou lecture de fichiers versionnés | OllamaClient, OpenAiClient, DocumentProcessorOpenAi, DocumentInputDetector, VisionDocumentTranscriber |
+| Intégration réelle (manuelle, jamais en CI) | vrai LLM + pièces réelles via `DocumentProcessor::processFile` | Cin/Kbis/ActePropriete/TitreDeSejour FixtureProcessingTest (9 tests) |
+
+Manque : aucun test d'intégration déterministe de bout en bout (fichier MSA synthétique -> `processFile` avec LLM stubbé).
+
 ## Niveaux de tests
 
 - **Bloquants (PR)** : tout `tests/Unit` hors tests manuels. Aucun réseau, aucun LLM (clients mockés), < 5 s.
@@ -21,7 +33,7 @@ Prérequis : PHP 8.4+, Composer, `poppler-utils` (pdftotext).
 
 ## CI GitHub (`.github/workflows/tests.yml`)
 
-- Déclenchement : PR vers `develop`, `main`, `master` ; push sur ces branches.
+- Déclenchement : toute PR (quelle que soit la branche cible, y compris PR empilées) ; push sur `develop`, `main`, `master`.
 - Job `Pest (blocking)` : lint syntaxique + `composer test`.
 - **Le blocage du merge n'est pas dans le workflow** : il faut déclarer le check `Pest (blocking)` comme *required status check* dans la protection de branche (ou ruleset) de `develop` et `main` (Settings > Branches). Sans cela, un job rouge n'empêche pas le merge.
 
@@ -36,5 +48,5 @@ Prérequis : PHP 8.4+, Composer, `poppler-utils` (pdftotext).
 ## Fixtures
 
 - Textes MSA compacts dans `MsaProblematicLotRegressionTest` et `MsaTextParserEdgeCasesTest` : synthétiques, utilisables en CI.
-- `tests/Fixtures/documents/*` : pièces binaires utilisées par `DocumentInputDetectorTest` (détection du type d'entrée, bloquant) et par les tests manuels. **Leur caractère synthétique/anonymisé n'est pas établi** : voir le rapport d'audit ID-3314. Le test `VersionedFixturesGuardTest` interdit d'en ajouter sans mise à jour explicite de la liste.
+- `tests/Fixtures/documents/*` : pièces binaires utilisées par `DocumentInputDetectorTest` (détection du type d'entrée, bloquant) et par les tests manuels. **Leur caractère synthétique/anonymisé n'est pas établi** : voir le rapport d'audit ID-3314. `tests/Fixtures/manifest.json` liste chaque pièce (SHA-256, statut `synthetic|anonymised|unverified`) ; `VersionedFixturesGuardTest` échoue si une pièce est ajoutée, retirée ou modifiée sans mise à jour du manifeste. Le garde-fou prouve la traçabilité, pas l'anonymisation.
 - Jamais de document de production réel dans Git ni dans la CI.

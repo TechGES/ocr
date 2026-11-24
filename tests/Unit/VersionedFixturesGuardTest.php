@@ -5,39 +5,60 @@ declare(strict_types=1);
 /*
  * ID-3314 : garde-fou sur les fixtures versionnées.
  *
- * Toute nouvelle pièce dans tests/Fixtures doit être explicitement
- * déclarée ici, ce qui force une relecture « synthétique / anonymisée »
- * en PR. La liste ci-dessous correspond à l'existant au 2026-11-24 ;
- * son statut (synthétique ou non) reste À VALIDER, voir docs/TESTING.md.
+ * - tests/Fixtures/manifest.json liste chaque pièce avec son SHA-256 et son
+ *   statut (synthetic | anonymised | unverified).
+ * - Une pièce ajoutée, retirée ou modifiée sans mise à jour du manifeste
+ *   fait échouer la suite : la relecture « synthétique / anonymisée » est
+ *   donc forcée en PR.
+ * - Aucun fichier de type lot/OCR-*, .env, storage ne doit exister dans le dépôt.
+ *
+ * Limites : le garde-fou prouve la traçabilité, pas l'anonymisation. Un statut
+ * est déclaratif ; seule une relecture humaine peut l'établir.
  */
-it('only versions allowlisted fixture files', function (): void {
-    $root = dirname(__DIR__).'/Fixtures';
+function fixturesRoot(): string
+{
+    return dirname(__DIR__).'/Fixtures';
+}
+
+function fixturesManifest(): array
+{
+    return json_decode((string) file_get_contents(fixturesRoot().'/manifest.json'), true, 512, JSON_THROW_ON_ERROR)['files'];
+}
+
+it('only versions fixtures declared in the manifest with an unchanged hash', function (): void {
+    $root = fixturesRoot();
     $found = [];
 
-    $iterator = new RecursiveIteratorIterator(
-        new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
-    );
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
+        $relative = str_replace($root.'/', '', $file->getPathname());
 
-    foreach ($iterator as $file) {
-        if ($file->isFile()) {
-            $found[] = str_replace($root.'/', '', $file->getPathname());
+        if ($file->isFile() && $relative !== 'manifest.json') {
+            $found[$relative] = hash_file('sha256', $file->getPathname());
         }
     }
 
-    sort($found);
+    $manifest = fixturesManifest();
 
-    $allowlist = [
-        'documents/acte_propriete/acte.jpg',
-        'documents/acte_propriete/titre_de_propriete.pdf',
-        'documents/cin/cin.webp',
-        'documents/cin/cin_Thierry Gaurenne.pdf',
-        'documents/cin/cin_WE.pdf',
-        'documents/cin/cnie.jpg',
-        'documents/kbis/conibi.pdf',
-        'documents/kbis/ges_kbis.pdf',
-        'documents/kbis/infonet.pdf',
-    ];
+    expect(array_keys($found))->toEqualCanonicalizing(array_keys($manifest));
 
-    expect(array_values(array_diff($found, $allowlist)))
-        ->toBe([], 'New fixture(s) must be synthetic/anonymised and added to the allowlist.');
+    foreach ($manifest as $path => $entry) {
+        expect($found[$path])->toBe($entry['sha256'], "Fixture changed without manifest update: {$path}");
+        expect($entry['status'])->toBeIn(['synthetic', 'anonymised', 'unverified']);
+    }
+});
+
+it('does not version confidential local audit files', function (): void {
+    $root = dirname(__DIR__, 2);
+    $tracked = array_filter(explode("\n", (string) shell_exec('git -C '.escapeshellarg($root).' ls-files 2>/dev/null')));
+
+    if ($tracked === []) {
+        $this->markTestSkipped('Not a git checkout.');
+    }
+
+    $forbidden = array_filter($tracked, static fn (string $f): bool => (bool) preg_match(
+        '#(^|/)(\.env(\..*)?|lot[^/]*\.txt|OCR-[0-9][^/]*/|storage/|test_ocr\.php)#',
+        $f
+    ));
+
+    expect(array_values($forbidden))->toBe([]);
 });

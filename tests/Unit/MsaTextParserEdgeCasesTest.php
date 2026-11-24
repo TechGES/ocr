@@ -61,7 +61,7 @@ it('carries the cadastral context over a page break in a multi-page table', func
     ]);
 });
 
-it('preserves duplicated parcels instead of silently merging them', function (): void {
+it('preserves duplicated parcels at text-parser level (downstream normalization may merge them from 5 rows, see audit report)', function (): void {
     $text = "49 021 C 00140 ZS 0182 03 T\nZS 0182 03 T";
 
     expect(msaTextAnalyzer()->extractMsaTextParcels($text))->toBe([

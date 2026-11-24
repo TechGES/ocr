@@ -1,0 +1,50 @@
+{
+  "_doc": "Manifest ID-3314. status: synthetic | anonymised | unverified. Any change to a fixture requires updating its hash AND a reviewed status. 'unverified' = provenance not established (2026-11-24).",
+  "files": {
+    "documents/acte_propriete/acte.jpg": {
+      "sha256": "22e0157b3ec1c562d064c610ba818803dbcf14519287bfb96543a5edb42461dd",
+      "status": "unverified",
+      "blocking_suite": false
+    },
+    "documents/acte_propriete/titre_de_propriete.pdf": {
+      "sha256": "54fc25830d27de8e2c6202b10382e0d121899be193f610efa56c386f3f26ed14",
+      "status": "unverified",
+      "blocking_suite": true
+    },
+    "documents/cin/cin.webp": {
+      "sha256": "c185dcbe48dd86e60c0fbbf7e938a54f9161a0fd857542a2b5f04c447d257eec",
+      "status": "unverified",
+      "blocking_suite": true
+    },
+    "documents/cin/cin_Thierry Gaurenne.pdf": {
+      "sha256": "8fc95270c1a59becfd273c8defbe12e5a8c375bed766b947bae5f7ca4f06a9f0",
+      "status": "unverified",
+      "blocking_suite": true
+    },
+    "documents/cin/cin_WE.pdf": {
+      "sha256": "3476cdf2b8a7d327efa5939b4dd9bf98f4ecbd43d41cd1545743ac82c6efc72f",
+      "status": "unverified",
+      "blocking_suite": false
+    },
+    "documents/cin/cnie.jpg": {
+      "sha256": "fff9daa68f8a914a9e3572831d76a76890ca7da76c242ebca568138cc80cc02f",
+      "status": "unverified",
+      "blocking_suite": true
+    },
+    "documents/kbis/conibi.pdf": {
+      "sha256": "50e07398524805c3ba775aa8e0bb61d8a6f2037eb3f539a10dcec3b6d5bf9480",
+      "status": "unverified",
+      "blocking_suite": false
+    },
+    "documents/kbis/ges_kbis.pdf": {
+      "sha256": "b8346449cad154b7cc5819d0500a82bb3d5eb8ff349c56b291800518116eab6f",
+      "status": "unverified",
+      "blocking_suite": true
+    },
+    "documents/kbis/infonet.pdf": {
+      "sha256": "4b7a67683a590a446f13886439805a840b4ef8b05b295d8219ced2df90376a63",
+      "status": "unverified",
+      "blocking_suite": true
+    }
+  }
+}

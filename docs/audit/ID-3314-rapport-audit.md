@@ -72,7 +72,7 @@ Exécutions V4 : PHP 8.5.4 et PHP 8.4.23 (version de la CI), ordre normal et al�
 - Couverture : mesurée en V1 (67,7 %), non remesurée en PHP 8.4 (aucun driver).
 
 **Restent à traiter (hors résolution technique)**
-- Exposition publique des 9 pièces d'origine (retrait du tip, dépôt privé, purge d'historique) : arbitrage de Jean-Christophe, séparé.
+- Exposition publique des 9 pièces d'origine (retrait du tip, dépôt privé, purge d'historique) : arbitrage du responsable technique, séparé.
 - Blocage effectif du merge : déclarer `Pest (blocking)` comme required status check sur `develop` et `main` (admin GitHub).
 - Livraison de la PR (accès) et première exécution CI verte sur GitHub.
 - Données d'allure réelle hors périmètre : noms en exemple dans les prompts de `src/`, MRZ de `MrzProcessorTest` et `DocumentNormalizationServiceTest`.

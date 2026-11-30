@@ -37,7 +37,7 @@ Contrôles à faire à l'œil : `git diff origin/develop -- composer.lock` (une 
 
 Attendu en PHP 8.4 (version CI). Le nombre exact de tests peut varier si `develop` a ajouté des tests.
 
-## 4. Livraison (après arbitrage de Jean-Christophe)
+## 4. Livraison (après arbitrage du responsable technique)
 1. Choisir le mode : fork, droit Write sur la branche, ou application des patches par quelqu'un qui a l'accès.
 2. Pousser la branche `test/ID-3314-ocr-test-suite-audit` (jamais sur `develop` ni `main`, jamais en force).
 3. Ouvrir la PR vers `develop`. Description : problème (suite non auditée, fixtures non établies synthétiques, CI partielle), changements (cas limites MSA, fixtures synthétiques, garde-fou, CI, lock hash), vérifications (section 3), points à arbitrer (section 5).

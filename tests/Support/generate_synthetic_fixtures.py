@@ -9,9 +9,13 @@ Sortie déterministe (octets identiques à chaque exécution) : le SHA-256 est
 consigné dans tests/Fixtures/manifest.json.
 
 Usage : python3 tests/Support/generate_synthetic_fixtures.py
-Dépendances (développement uniquement, pas nécessaires pour la CI) : pillow, reportlab.
+Dépendances (développement uniquement, pas nécessaires pour la CI) : pillow, reportlab,
+et les polices DejaVu aux chemins Linux ci-dessous (paquet fonts-dejavu-core).
+La sortie de référence (SHA-256 du manifeste) a été produite sous Linux :
+lancer le script dans un conteneur Debian/Ubuntu plutôt que sur macOS.
 """
 import io
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -100,7 +104,18 @@ def save_pdf_text(path, pages):
     c.save()
 
 
+def require_fonts():
+    missing = [p for p in (FONT, FONT_B) if not Path(p).is_file()]
+    if missing:
+        sys.exit(
+            "Police(s) introuvable(s) : " + ", ".join(missing) + "\n"
+            "Le générateur attend les polices DejaVu aux chemins Linux (paquet fonts-dejavu-core).\n"
+            "Lancer le script dans un conteneur Debian/Ubuntu ; une autre police changerait les SHA-256 du manifeste."
+        )
+
+
 def main():
+    require_fonts()
     for sub in ("cin", "kbis", "acte_propriete"):
         (OUT / sub).mkdir(parents=True, exist_ok=True)
 

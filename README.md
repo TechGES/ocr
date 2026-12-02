@@ -376,3 +376,5 @@ This package does not currently provide:
 - UI components
 
 Those belong in the consuming application.
+
+Add matteo-worker

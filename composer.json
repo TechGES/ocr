@@ -33,7 +33,14 @@
         }
     },
     "scripts": {
-        "test": "vendor/bin/pest"
+        "test": "vendor/bin/pest",
+        "test:msa": "vendor/bin/pest --filter=MSA",
+        "test:coverage": "vendor/bin/pest --coverage",
+        "test:manual": [
+            "@putenv RUN_MANUAL_OCR_TESTS=1",
+            "vendor/bin/pest"
+        ],
+        "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null"
     },
     "extra": {
         "laravel": {

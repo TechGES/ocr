@@ -38,13 +38,13 @@ it('processes titre de sejour fixtures with stable expected values', function (
         ]);
 })->with([
     'titre de sejour pdf' => [
-        'relativePath' => 'tests/Fixtures/documents/cin/cin_WE.pdf',
-        'expectedFirstName' => 'Wadie',
-        'expectedLastName' => 'EL ARRIM',
-        'expectedDocumentNumber' => '27KBIM1FC',
-        'expectedDateOfBirth' => '1989-04-06',
-        'expectedPostalCode' => '95100',
-        'expectedCity' => 'ARGENTEUIL',
+        'relativePath' => 'tests/Fixtures/documents/cin/titre_sejour_synthetic.pdf',
+        'expectedFirstName' => 'Sam',
+        'expectedLastName' => 'FICTIF',
+        'expectedDocumentNumber' => 'TEST00004',
+        'expectedDateOfBirth' => '1980-07-08',
+        'expectedPostalCode' => '13001',
+        'expectedCity' => 'MARSEILLE',
         'expectedNationality' => 'MAR',
     ],
 ]);

@@ -146,7 +146,7 @@ it('enforces the CIN extraction contract for names and French address lines', fu
 
     $extractor = new DocumentExtractor($ollamaClient, $schemaFactory);
 
-    $result = $extractor->extractFromImages(DocumentProcessing::BUSINESS_TYPE_CIN, [dirname(__DIR__, 2).'/tests/Fixtures/documents/cin/cnie.jpg']);
+    $result = $extractor->extractFromImages(DocumentProcessing::BUSINESS_TYPE_CIN, [dirname(__DIR__, 2).'/tests/Fixtures/documents/cin/cnie_synthetic.jpg']);
 
     expect($result)->toMatchArray([
         'document_type' => DocumentProcessing::BUSINESS_TYPE_CIN,

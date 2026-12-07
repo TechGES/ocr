@@ -50,8 +50,8 @@ it('uses the one-shot openai analyzer for image inputs', function () {
             ],
             'extraction' => [
                 'document_type' => DocumentProcessingValues::BUSINESS_TYPE_CIN,
-                'first_name' => 'Wadie',
-                'last_name' => 'EL ARRIM',
+                'first_name' => 'Camille',
+                'last_name' => 'EXEMPLE',
                 'date_of_birth' => '1989-04-06',
                 'place_of_birth' => '',
                 'document_number' => '',
@@ -80,13 +80,13 @@ it('uses the one-shot openai analyzer for image inputs', function () {
         $mrzProcessor,
     );
 
-    $path = dirname(__DIR__, 2).'/tests/Fixtures/documents/cin/cin.webp';
-    $result = $processor->processFile($path, 'image/webp', 'cin.webp');
+    $path = dirname(__DIR__, 2).'/tests/Fixtures/documents/cin/cin_synthetic.webp';
+    $result = $processor->processFile($path, 'image/webp', 'cin_synthetic.webp');
 
     expect($result->documentType)->toBe(DocumentProcessingValues::BUSINESS_TYPE_CIN)
         ->and($result->status)->toBe(DocumentProcessingValues::STATUS_DONE)
-        ->and($result->rawExtractionJson['first_name'])->toBe('Wadie')
-        ->and($result->normalizedJson['last_name'])->toBe('EL ARRIM');
+        ->and($result->rawExtractionJson['first_name'])->toBe('Camille')
+        ->and($result->normalizedJson['last_name'])->toBe('EXEMPLE');
 });
 
 it('routes MSA-like text pdfs through image analysis for openai', function () {
@@ -112,7 +112,7 @@ it('routes MSA-like text pdfs through image analysis for openai', function () {
     $pdfToImageConverter = Mockery::mock(PdfToImageConverter::class);
     $pdfToImageConverter->shouldReceive('convert')
         ->once()
-        ->andReturn([dirname(__DIR__, 2).'/tests/Fixtures/documents/cin/cin.webp']);
+        ->andReturn([dirname(__DIR__, 2).'/tests/Fixtures/documents/cin/cin_synthetic.webp']);
 
     $visionDocumentTranscriber = Mockery::mock(VisionDocumentTranscriber::class);
     $visionDocumentTranscriber->shouldNotReceive('transcribeImages');

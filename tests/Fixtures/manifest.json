@@ -1,0 +1,122 @@
+{
+  "_doc": "Manifest ID-3314. status: synthetic | anonymised | unverified. Toute modification d'une pièce exige la mise à jour de son hash (tests/Support/update_fixtures_manifest.py) ET un statut relu. Les pièces 'synthetic' sont produites par tests/Support/generate_synthetic_fixtures.py (données fictives). Les pièces 'unverified' (legacy) ne sont référencées par AUCUN test : leur exposition publique est arbitrée hors de ce ticket (2026-11-24).",
+  "files": {
+    "documents/acte_propriete/acte.jpg": {
+      "sha256": "22e0157b3ec1c562d064c610ba818803dbcf14519287bfb96543a5edb42461dd",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/acte_propriete/acte_synthetic.jpg": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "150ce84d2e7592b351bac7769818d633d1b04bbe08310e40caeb266e1c5d36c3"
+    },
+    "documents/acte_propriete/titre_de_propriete.pdf": {
+      "sha256": "54fc25830d27de8e2c6202b10382e0d121899be193f610efa56c386f3f26ed14",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/acte_propriete/titre_propriete_synthetic.pdf": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "d9f83862da2eb66c9a4a75611bf91ef0ee44dab3f7c9f7a50a90ab84a7812622"
+    },
+    "documents/cin/cin.webp": {
+      "sha256": "c185dcbe48dd86e60c0fbbf7e938a54f9161a0fd857542a2b5f04c447d257eec",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/cin/cin_Thierry Gaurenne.pdf": {
+      "sha256": "8fc95270c1a59becfd273c8defbe12e5a8c375bed766b947bae5f7ca4f06a9f0",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/cin/cin_WE.pdf": {
+      "sha256": "3476cdf2b8a7d327efa5939b4dd9bf98f4ecbd43d41cd1545743ac82c6efc72f",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/cin/cin_scan_synthetic.pdf": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "58a9197b5b1189b5be6bc121dac2620b80698f26f0f38499292f28aeb779d66f"
+    },
+    "documents/cin/cin_synthetic.webp": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "e5a8d2a73713906d5e898ce9161d9abc4581d04a6552f75ff8b2e99d752a0181"
+    },
+    "documents/cin/cnie.jpg": {
+      "sha256": "fff9daa68f8a914a9e3572831d76a76890ca7da76c242ebca568138cc80cc02f",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/cin/cnie_synthetic.jpg": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "cc7d18d21fdabe873f064e7d4978ae639d4a156686f4b2028f88f0cbb6bfe9c5"
+    },
+    "documents/cin/titre_sejour_synthetic.pdf": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "2ea8d0a7b921e7fa4ef8756e1e4e8306c7f8b1c941c6808c4372aead27215211"
+    },
+    "documents/kbis/conibi.pdf": {
+      "sha256": "50e07398524805c3ba775aa8e0bb61d8a6f2037eb3f539a10dcec3b6d5bf9480",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/kbis/ges_kbis.pdf": {
+      "sha256": "b8346449cad154b7cc5819d0500a82bb3d5eb8ff349c56b291800518116eab6f",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/kbis/infonet.pdf": {
+      "sha256": "4b7a67683a590a446f13886439805a840b4ef8b05b295d8219ced2df90376a63",
+      "status": "unverified",
+      "blocking_suite": false,
+      "legacy": true
+    },
+    "documents/kbis/kbis_scan_synthetic.pdf": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "dffa95b01722d8187c9916a2a537e6445b0a914960e63840ea784c41526fa906"
+    },
+    "documents/kbis/kbis_text_synthetic_a.pdf": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "86df4dfcad59d171f0cff0eceb995a7651dee2c20e032ffdf648ef2709652c49"
+    },
+    "documents/kbis/kbis_text_synthetic_b.pdf": {
+      "status": "synthetic",
+      "generator": "tests/Support/generate_synthetic_fixtures.py",
+      "blocking_suite": true,
+      "legacy": false,
+      "sha256": "5dc94f07b707626868bbd5ead0ceb1e90e751160004ae590de8e80c0814979d8"
+    }
+  }
+}

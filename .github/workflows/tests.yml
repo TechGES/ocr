@@ -5,11 +5,35 @@ on:
     branches:
       - main
       - master
+      - develop
   pull_request:
+  workflow_dispatch:
+    inputs:
+      coverage:
+        description: 'Run the extended job (line coverage report)'
+        type: boolean
+        default: true
+  schedule:
+    # Extended job, weekly (Monday 05:00 UTC)
+    - cron: '0 5 * * 1'
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
+  # Blocking job: fast, deterministic, no network, synthetic data only.
+  # Make the check "Pest (blocking)" a *required status check* in the branch
+  # protection / ruleset of develop and main, otherwise a red job does not
+  # prevent the merge.
   pest:
+    name: Pest (blocking)
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -27,5 +51,35 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist
 
+      - name: PHP syntax check
+        run: composer lint
+
       - name: Run tests
         run: composer test
+
+  # Extended job: non-blocking, on demand / weekly. Measures line coverage.
+  # Real production documents must never be used here.
+  extended:
+    name: Pest extended (coverage, non-blocking)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.coverage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: pcov
+
+      - name: Install PDF tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run tests with coverage
+        run: composer test:coverage

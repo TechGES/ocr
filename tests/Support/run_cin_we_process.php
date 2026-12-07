@@ -1,6 +1,6 @@
 <?php
 
-$path = 'tests/Fixtures/documents/cin/cin_WE.pdf';
+$path = 'tests/Fixtures/documents/cin/titre_sejour_synthetic.pdf';
 $result = app('Ges\\Ocr\\DocumentProcessor')->processFile(
     $path,
     mime_content_type($path) ?: 'application/octet-stream',

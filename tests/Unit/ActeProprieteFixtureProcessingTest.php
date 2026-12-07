@@ -11,7 +11,7 @@ it('processes land-title deed fixtures with stable expected values', function (
     array $expectedParcels,
     array $expectedOwnerNames
 ) {
-    if (true) {
+    if (env('RUN_MANUAL_OCR_TESTS') !== '1') {
         $this->markTestSkipped('Manual OCR fixture test. Set RUN_MANUAL_OCR_TESTS=1 to run it.');
     }
 
@@ -37,7 +37,7 @@ it('processes land-title deed fixtures with stable expected values', function (
         ->and($ownerNames)->toEqualCanonicalizing($expectedOwnerNames);
 })->with([
     'land title image' => [
-        'relativePath' => 'tests/Fixtures/documents/acte_propriete/acte.jpg',
+        'relativePath' => 'tests/Fixtures/documents/acte_propriete/acte_synthetic.jpg',
         'expectedInputType' => DocumentProcessing::INPUT_TYPE_IMAGE,
         'expectedParcels' => [
             [
@@ -66,27 +66,25 @@ it('processes land-title deed fixtures with stable expected values', function (
             ],
         ],
         'expectedOwnerNames' => [
-            'Angelin TAFANI',
-            'Jacqueline Lucette VERDIER',
-            'Marcelle TAFANI',
-            'Marie Arcange FILIPPI',
+            'Alex EXEMPLE',
+            'Sam SPECIMEN',
         ],
     ],
     'land title pdf' => [
-        'relativePath' => 'tests/Fixtures/documents/acte_propriete/titre_de_propriete.pdf',
+        'relativePath' => 'tests/Fixtures/documents/acte_propriete/titre_propriete_synthetic.pdf',
         'expectedInputType' => DocumentProcessing::INPUT_TYPE_PDF_TEXT,
         'expectedParcels' => [
             [
                 'prefixe' => '',
-                'section' => 'AR',
-                'numero' => '36',
-                'street_address' => 'LA TUILLERIE DE RENOIR',
-                'postal_code' => '86270',
-                'city' => 'LA ROCHE-POSAY',
+                'section' => 'ZX',
+                'numero' => '12',
+                'street_address' => '12 RUE DE L\'EXEMPLE',
+                'postal_code' => '00000',
+                'city' => 'VILLE-EXEMPLE',
             ],
         ],
         'expectedOwnerNames' => [
-            'GLRP IMMOBILIER',
+            'SCI EXEMPLE FICTIVE',
         ],
     ],
 ]);

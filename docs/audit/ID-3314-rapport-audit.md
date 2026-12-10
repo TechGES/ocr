@@ -89,3 +89,10 @@ Exécutions V4 : PHP 8.5.4 et PHP 8.4.23 (version de la CI), ordre normal et al�
 7. **Rejeu des 4 tests manuels** avec un vrai LLM sur les pièces synthétiques.
 8. **Required status check** `Pest (blocking)` (réglage admin, pas de code).
 9. **Garde-fou v2** : détection des références dynamiques et des `.py`.
+
+## 6. Historique de livraison (post-audit)
+- PR #44 (8d180bd) : audit et durcissement de la suite de tests, mergée sur `develop` en squash (écart à la convention merge commit, constaté et signalé).
+- PR #45 (ed443ca) : README, mergée sur `develop`.
+- PR #46 (75164d8) : `develop` vers `main`, merge commit. CI `Tests` verte sur `main`.
+- PR #47 (696397d) : back-merge `main` vers `develop`, merge commit, CI verte.
+- Bump de version 0.4.2 (`src/Support/OcrVersion.php` + test), puis PR de release `develop` vers `main`, tag `0.4.2` et GitHub Release : en attente de validation du responsable.

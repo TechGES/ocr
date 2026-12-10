@@ -53,3 +53,6 @@ Attendu en PHP 8.4 (version CI). Le nombre exact de tests peut varier si `develo
 
 ## 6. Retour arrière
 La PR n'ajoute que des tests, de la documentation, des fixtures synthétiques, le workflow et le hash du lock : `git revert` des 4 commits restaure l'état précédent sans effet sur le code de production (`src/` n'est pas modifié).
+
+## 7. Suivi de livraison (réalisé)
+Branche poussée via PR #44, vérification de `Pest (blocking)` verte sur GitHub, release `develop` vers `main` (PR #46), back-merge (PR #47). Reste : release 0.4.2 (bump, PR de release, tag `0.4.2` sans préfixe `v`, GitHub Release).
